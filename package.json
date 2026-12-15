@@ -1,0 +1,37 @@
+{
+  "name": "sekolahlayak",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "prisma generate && next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "setup:db": "prisma generate",
+    "db:migrate": "prisma migrate deploy",
+    "db:seed": "node --env-file-if-exists=.env.local --env-file-if-exists=.env prisma/seed.cjs"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.155",
+    "@ai-sdk/openai": "^3.0.149",
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "ai": "^6.0.347",
+    "class-variance-authority": "^0.7.1",
+    "cn": "^0.5.2",
+    "dotenv": "18.0.10",
+    "next": "^16.0.0",
+    "radix-ui": "^1.8.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "prisma": "7.10.1",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.9.0"
+  }
+}

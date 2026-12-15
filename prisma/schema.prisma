@@ -1,0 +1,57 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model School {
+  id               String         @id @default(uuid()) @db.Uuid
+  name             String
+  region           String
+  isRemote         Boolean        @default(false) @map("is_remote")
+  disasterAffected Boolean        @default(false) @map("disaster_affected")
+  progress         Int            @default(0)
+  reports          DamageReport[]
+
+  @@index([region])
+  @@map("schools")
+}
+
+model User {
+  id           String         @id @default(uuid()) @db.Uuid
+  email        String         @unique
+  passwordHash String         @map("password_hash")
+  reports      DamageReport[]
+  sessions     Session[]
+
+  @@map("users")
+}
+
+model Session {
+  tokenHash String   @id @map("token_hash")
+  userId    String   @map("user_id") @db.Uuid
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model DamageReport {
+  id             String   @id @default(uuid()) @db.Uuid
+  schoolId       String   @map("school_id") @db.Uuid
+  reporterId     String   @map("reporter_id") @db.Uuid
+  facility       String
+  description    String
+  photoPublicId  String   @unique @map("photo_public_id")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  school         School   @relation(fields: [schoolId], references: [id])
+  reporter       User     @relation(fields: [reporterId], references: [id], onDelete: Cascade)
+
+  @@index([schoolId])
+  @@index([reporterId, createdAt])
+  @@map("damage_reports")
+}
